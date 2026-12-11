@@ -1,0 +1,26 @@
+# Example Title Map (replace these role families based on YOUR CV and target career)
+# Top-level keys are role family slugs; each needs `label`, optional `weight`, and `titles`.
+backend:
+  label: Backend Engineering
+  weight: 1.0
+  titles:
+    - Backend Engineer
+    - Senior Backend Engineer
+    - Distributed Systems Engineer
+    - API Engineer
+fullstack:
+  label: Full-Stack Engineering
+  weight: 0.95
+  titles:
+    - Software Engineer
+    - Senior Software Engineer
+    - Full Stack Engineer
+    - Product Engineer
+platform:
+  label: Platform & Infrastructure
+  weight: 0.90
+  titles:
+    - Platform Engineer
+    - Site Reliability Engineer
+    - DevOps Engineer
+    - Infrastructure Engineer

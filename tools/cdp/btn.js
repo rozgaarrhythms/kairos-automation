@@ -1,0 +1,1 @@
+((pat)=>{const d=[...document.querySelectorAll('dialog')].find(x=>x.open)||document;return [...d.querySelectorAll('button')].find(b=>new RegExp(pat).test((b.innerText||b.getAttribute('aria-label')||'').trim()))})

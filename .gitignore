@@ -1,0 +1,36 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.DS_Store
+
+# Personal workspaces, databases, and CVs (NEVER commit personal data)
+data/
+people/
+applications/
+interviews/
+*.db
+*.sqlite
+*.xlsx
+*.pdf
+
+# Keep template/example profile files, ignore personal live profile files
+profile/profile.yaml
+profile/evidence.yaml
+profile/knowledge.md
+profile/top_companies.yaml
+profile/title_map.seed.yaml
+profile/cv/*
+!profile/cv/.gitkeep
+
+# Secrets & local state
+.env
+.env.*
+!.env.example
+.kairos/
+
+# Cloudflare Worker build / dependencies
+kairos/worker/node_modules/
+kairos/worker/.wrangler/

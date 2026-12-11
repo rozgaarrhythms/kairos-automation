@@ -1,0 +1,12 @@
+# Target companies whose careers pages are scanned daily before general job boards.
+# `search` uses {q} for URL-encoded query terms or {slug} for hyphenated terms.
+companies:
+  - name: Linear
+    tier: 1
+    search: "https://linear.app/careers"
+  - name: Vercel
+    tier: 1
+    search: "https://vercel.com/careers"
+  - name: Cloudflare
+    tier: 1
+    search: "https://www.cloudflare.com/careers/jobs/?title={q}"

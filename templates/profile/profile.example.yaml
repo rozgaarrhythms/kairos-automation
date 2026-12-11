@@ -1,0 +1,130 @@
+# Example Kairos User Profile (customize for YOUR own CV and profession!)
+# Copy this to $JOBS_HOME/profile/profile.yaml or ask your coding agent to generate it from your CV.
+
+cv:
+  source: profile/cv/my-cv.md
+  pdf: profile/cv/my-cv.pdf
+
+identity:
+  name: Your Full Name
+  preferred_name: Your First Name
+  email: you@example.com
+  phone: "+1 555 010 0000"
+  location: Austin, TX
+  city: Austin
+  country: United States
+  linkedin: https://www.linkedin.com/in/your-handle/
+  portfolio: https://your-website.example.com
+  github: https://github.com/your-handle
+  headline: Senior Software Engineer
+  years_experience: 5
+
+experience_years:
+  total: 5
+
+answers:
+  authorized_to_work: true
+  work_authorization_us: Yes, citizen / authorized
+  work_authorization_india: Yes
+  work_authorization_uk: Requires sponsorship
+  requires_sponsorship: No
+  notice_period_days: 14
+  serving_notice: "No"
+  start_immediately: "No"
+  willing_to_relocate: "Yes"
+  current_company: ExampleCorp
+  city: Austin
+  city_full: Austin, Texas
+  country: United States
+  education_degree: B.S. Computer Science
+  gender: Prefer not to say
+  yes_domains: ["python", "typescript", "react", "distributed systems"]
+  yes_except: ["blockchain", "embedded c"]
+  smart_guess: true
+
+pitch:
+  current_company: ExampleCorp
+  target_story: >-
+    Backend and full-stack software engineer focused on reliability, clean APIs,
+    and pragmatic automation.
+
+search:
+  # Core job titles generated from YOUR CV (not limited to tech!)
+  seed_titles:
+    - Senior Software Engineer
+    - Backend Engineer
+    - Platform Engineer
+    - Full Stack Engineer
+  title_must_have:
+    - software engineer
+    - backend engineer
+    - full stack engineer
+    - platform engineer
+  title_never:
+    - intern
+    - sales
+    - recruiter
+    - marketing
+    - unpaid
+  off_track_words:
+    - customer support
+    - technical writer
+  exclude_companies:
+    - ExampleCorp
+  skills:
+    python: 1.0
+    typescript: 0.9
+    postgresql: 0.9
+    kafka: 0.85
+    redis: 0.8
+    distributed systems: 1.0
+    microservices: 0.85
+    observability: 0.8
+  role_statements:
+    - Senior software engineer building reliable backend APIs, event pipelines, and distributed services.
+    - Platform or full-stack engineer scaling cloud infrastructure and automated test tooling.
+  max_years_required: 8
+  max_years_floor: 2
+  company_queries:
+    - software engineer
+    - backend engineer
+  portal_queries:
+    - senior software engineer
+    - backend developer
+  max_age_days: 30
+  location:
+    home_country: United States
+    remote_ok: true
+    office_cities:
+      - Austin
+      - Remote
+    onsite_abroad: flag
+    remote_allowed_regions:
+      - US
+      - Worldwide
+  linkedin:
+    keywords:
+      - Senior Software Engineer
+      - Backend Engineer
+    searches:
+      - location: United States
+        work_mode: remote
+      - location: Austin, Texas
+        work_mode: hybrid
+  naukri:
+    keywords:
+      - software engineer
+      - backend engineer
+    cities: []
+
+limits:
+  # LinkedIn is manual-only by default to protect accounts from platform restrictions.
+  linkedin_manual_only: true
+  per_platform:
+    naukri: 20
+    indeed: 15
+    linkedin: 10
+    companies: 25
+
+ai:
+  local_model: qwen3:4b-instruct

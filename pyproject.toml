@@ -1,0 +1,24 @@
+[project]
+name = "jobs-engine"
+version = "0.1.0"
+description = "Finds, ranks and applies to jobs for one person. Engine behind the Jobs desktop app."
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "pyyaml>=6",
+    "numpy>=1.26",
+    "fastembed>=0.4",
+    "python-jobspy>=1.1.80",
+    "pypdf>=4",
+    "playwright>=1.55",
+]
+
+[project.scripts]
+jobs = "engine.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["engine*"]

@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Apply: AI Product Designer at Acme</title></head>
+<body>
+<h1>Job application</h1>
+<form id="app" onsubmit="event.preventDefault(); document.title='Thanks'">
+  <label for="fn">First name *</label><input id="fn" name="first_name" autocomplete="given-name" required>
+  <label for="em">Email (required)</label><input id="em" type="email" name="email">
+  <label>Phone number <input name="phone" type="tel"></label>
+  <label for="pw">Create a password</label><input id="pw" type="password" name="password">
+  <label for="otp">One-time code</label><input id="otp" name="otp_code">
+
+  <label for="yrs">How many years of experience do you have with Figma?</label>
+  <select id="yrs" name="yrs"><option value="">Select...</option><option>1-2</option><option>3-5</option><option>5+</option></select>
+
+  <fieldset><legend>Are you legally authorized to work in the United Kingdom?</legend>
+    <label><input type="radio" name="auth" value="y"> Yes</label>
+    <label><input type="radio" name="auth" value="n"> No</label></fieldset>
+
+  <div class="question"><div class="field-label">Will you now or in the future require visa sponsorship?</div>
+    <input type="radio" name="spons" id="s1" value="1"><label for="s1">Yes</label>
+    <input type="radio" name="spons" id="s2" value="0"><label for="s2">No</label></div>
+
+  <fieldset><legend>Which tools do you use?</legend>
+    <label><input type="checkbox" name="tools" value="figma"> Figma</label>
+    <label><input type="checkbox" name="tools" value="ae"> After Effects</label>
+    <label><input type="checkbox" name="tools" value="comfy"> ComfyUI</label></fieldset>
+
+  <label><input type="checkbox" name="consent"> I agree to the privacy policy</label>
+
+  <label for="why">Why do you want to work at Acme?</label><textarea id="why" name="why"></textarea>
+  <label for="cv">Resume/CV</label><input id="cv" type="file" name="resume" style="display:none">
+
+  <div id="notice-label">Notice period (days)</div>
+  <div role="combobox" aria-labelledby="notice-label" tabindex="0" id="notice">30</div>
+
+  <div id="host"></div>
+  <button type="button" id="next">Next</button>
+  <button type="submit" id="send">Submit application</button>
+</form>
+
+<h2>Not an application</h2>
+<input id="search" aria-label="Find on this site" name="q">
+<button type="button" id="go">Go</button>
+
+<script>
+  const root = document.getElementById("host").attachShadow({ mode: "open" });
+  root.innerHTML = '<label for="li">LinkedIn profile</label><input id="li" name="linkedin">';
+</script>
+</body></html>

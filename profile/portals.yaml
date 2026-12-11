@@ -1,0 +1,143 @@
+# Job portals beyond primary boards (searched daily after Naukri).
+# Scanned every day after Naukri, the same way as the top companies: search each portal for each of
+# search.portal_queries, open the jobs whose title could fit, judge the description, apply on the page it leads to.
+# search: {q} = the words URL-encoded, {slug} = the words joined with hyphens ("product-designer").
+# login: none = jobs open without an account; google = "Continue with Google" works with the Kairos Gmail;
+#        email = sign-up by email; phone = needs an OTP on the user's phone (created manually if needed).
+# tier 1 = scanned first. kind: india, startup, design, ai, remote, global, gulf, aggregator, gov, freelance.
+portals:
+  # India: big general portals
+  - {name: Foundit, tier: 1, kind: india, login: google, search: "https://www.foundit.in/srp/results?query={q}&locations=Delhi%20NCR", signup: "https://www.foundit.in/rio/register"}
+  - {name: Indeed India, tier: 1, kind: india, login: google, search: "https://in.indeed.com/jobs?q={q}&l=Delhi%2C+Delhi&fromage=7", signup: "https://secure.indeed.com/auth"}
+  - {name: Indeed India Remote, tier: 1, kind: remote, login: google, search: "https://in.indeed.com/jobs?q={q}&l=Remote&fromage=7", signup: "https://secure.indeed.com/auth"}
+  - {name: Glassdoor India, tier: 1, kind: india, login: google, search: "https://www.glassdoor.co.in/Job/jobs.htm?sc.keyword={q}&locKeyword=Delhi", signup: "https://www.glassdoor.co.in/index.htm"}
+  - {name: Shine, tier: 2, kind: india, login: phone, search: "https://www.shine.com/job-search/{slug}-jobs-in-delhi-ncr", signup: "https://www.shine.com/registration/"}
+  - {name: TimesJobs, tier: 2, kind: india, login: email, search: "https://www.timesjobs.com/candidate/job-search.html?searchType=personalizedSearch&from=submit&txtKeywords={q}&txtLocation=Delhi", signup: "https://www.timesjobs.com/candidate/register.html"}
+  - {name: Apna, tier: 2, kind: india, login: phone, search: "https://apna.co/jobs?search=true&text={q}", signup: "https://apna.co/"}
+  - {name: Internshala Jobs, tier: 3, kind: india, login: google, search: "https://internshala.com/jobs/{slug}-jobs", signup: "https://internshala.com/registration/student"}
+  - {name: Unstop Jobs, tier: 3, kind: india, login: google, search: "https://unstop.com/jobs?searchTerm={q}", signup: "https://unstop.com/auth/login"}
+  - {name: Freshersworld, tier: 3, kind: india, login: email, search: "https://www.freshersworld.com/jobs/jobsearch/{slug}-jobs", signup: "https://www.freshersworld.com/user/register"}
+  - {name: QuikrJobs, tier: 3, kind: india, login: phone, search: "https://www.quikr.com/jobs/{slug}+delhi+zwqxj1466534723", signup: "https://www.quikr.com/"}
+  # India: tech, startup and premium
+  - {name: Instahyre, tier: 1, kind: startup, login: google, search: "https://www.instahyre.com/{slug}-jobs/", signup: "https://www.instahyre.com/signup/"}
+  - {name: Cutshort, tier: 1, kind: startup, login: google, search: "https://cutshort.io/jobs/{slug}-jobs", signup: "https://cutshort.io/signup"}
+  - {name: Hirist, tier: 1, kind: startup, login: google, search: "https://www.hirist.tech/k/{slug}-jobs", signup: "https://www.hirist.tech/"}
+  - {name: iimjobs, tier: 1, kind: startup, login: google, search: "https://www.iimjobs.com/k/{slug}-jobs", signup: "https://www.iimjobs.com/"}
+  - {name: Wellfound, tier: 1, kind: startup, login: google, search: "https://wellfound.com/role/{slug}", signup: "https://wellfound.com/join"}
+  - {name: Wellfound India, tier: 1, kind: startup, login: google, search: "https://wellfound.com/role/l/{slug}/india", signup: "https://wellfound.com/join"}
+  - {name: Hasjob, tier: 2, kind: startup, login: none, search: "https://hasjob.co/?q={q}", signup: "https://hasjob.co/login"}
+  - {name: Work at a Startup (YC), tier: 1, kind: startup, login: email, search: "https://www.workatastartup.com/jobs?query={q}", signup: "https://account.ycombinator.com/?continue=https%3A%2F%2Fwww.workatastartup.com%2F"}
+  - {name: YC Jobs, tier: 1, kind: startup, login: none, search: "https://www.ycombinator.com/jobs/role/design", signup: ""}
+  - {name: Startup.jobs, tier: 1, kind: startup, login: none, search: "https://startup.jobs/?q={q}", signup: ""}
+  - {name: Uplers Talent, tier: 2, kind: remote, login: google, search: "https://uplers.com/talent/jobs/?search={q}", signup: "https://uplers.com/talent/"}
+  - {name: Updazz, tier: 3, kind: startup, login: phone, search: "https://www.updazz.com/search?q={q}", signup: "https://www.updazz.com/"}
+  - {name: Jobhai, tier: 3, kind: india, login: phone, search: "https://www.jobhai.com/jobs?q={q}", signup: "https://www.jobhai.com/"}
+  - {name: Superset, tier: 3, kind: india, login: email, search: "https://joinsuperset.com/jobs?search={q}", signup: "https://joinsuperset.com/"}
+  - {name: Foundit Remote, tier: 2, kind: india, login: google, search: "https://www.foundit.in/srp/results?query={q}&locations=Work%20From%20Home", signup: "https://www.foundit.in/rio/register"}
+  # Design-specific boards
+  - {name: Dribbble Jobs, tier: 1, kind: design, login: none, search: "https://dribbble.com/jobs?keyword={q}", signup: "https://dribbble.com/signup/new"}
+  - {name: Behance Jobs, tier: 1, kind: design, login: google, search: "https://www.behance.net/joblist?search={q}", signup: "https://www.behance.net/"}
+  - {name: IxDF Jobs, tier: 1, kind: design, login: none, search: "https://ixdf.org/jobs?search={q}", signup: ""}
+  - {name: Coroflot, tier: 2, kind: design, login: none, search: "https://www.coroflot.com/design-jobs?keywords={q}", signup: "https://www.coroflot.com/signup"}
+  - {name: AIGA Design Jobs, tier: 2, kind: design, login: none, search: "https://designjobs.aiga.org/jobs/?keywords={q}", signup: ""}
+  - {name: Authentic Jobs, tier: 2, kind: design, login: none, search: "https://authenticjobs.com/?search_keywords={q}", signup: ""}
+  - {name: Krop, tier: 2, kind: design, login: none, search: "https://www.krop.com/creative-jobs/?keywords={q}", signup: ""}
+  - {name: The Dots, tier: 2, kind: design, login: google, search: "https://the-dots.com/jobs/search?q={q}", signup: "https://the-dots.com/signup"}
+  - {name: Creativepool, tier: 3, kind: design, login: email, search: "https://creativepool.com/jobs/?search={q}", signup: "https://creativepool.com/register"}
+  - {name: UX Jobs Board, tier: 2, kind: design, login: none, search: "https://www.uxjobsboard.com/?s={q}", signup: ""}
+  - {name: Design Jobs Board, tier: 3, kind: design, login: none, search: "https://www.designjobsboard.com/?s={q}", signup: ""}
+  - {name: Motionographer Jobs, tier: 2, kind: design, login: none, search: "https://motionographer.com/jobs/", signup: ""}
+  - {name: Working Not Working, tier: 3, kind: design, login: email, search: "https://workingnotworking.com/jobs?q={q}", signup: "https://workingnotworking.com/"}
+  - {name: Designer Jobs (Remote Design), tier: 2, kind: design, login: none, search: "https://remotedesignjobs.com/?s={q}", signup: ""}
+  - {name: Dribbble Freelance, tier: 3, kind: freelance, login: none, search: "https://dribbble.com/freelance-jobs?keyword={q}", signup: "https://dribbble.com/signup/new"}
+  - {name: UXPA Job Bank, tier: 3, kind: design, login: none, search: "https://uxpa.org/job-bank/", signup: ""}
+  - {name: Smashing Jobs, tier: 3, kind: design, login: none, search: "https://jobs.smashingmagazine.com/?s={q}", signup: ""}
+  - {name: Web3 Design Jobs, tier: 3, kind: design, login: none, search: "https://web3.career/design-jobs", signup: ""}
+  # AI-specific boards
+  - {name: AI Jobs (aijobs.net), tier: 1, kind: ai, login: none, search: "https://aijobs.net/?key={q}", signup: ""}
+  - {name: AIJobs.ai, tier: 2, kind: ai, login: none, search: "https://www.aijobs.ai/jobs?q={q}", signup: ""}
+  - {name: Generative AI Jobs, tier: 2, kind: ai, login: none, search: "https://www.generativeaijobs.io/?q={q}", signup: ""}
+  - {name: AI Job Board (theaijobboard), tier: 3, kind: ai, login: none, search: "https://theaijobboard.com/jobs?search={q}", signup: ""}
+  - {name: ML Jobs (mljobs), tier: 3, kind: ai, login: none, search: "https://www.mljobs.io/?q={q}", signup: ""}
+  - {name: Hugging Face Jobs, tier: 3, kind: ai, login: none, search: "https://apply.workable.com/huggingface/", signup: ""}
+  - {name: Prompt Engineering Jobs, tier: 3, kind: ai, login: none, search: "https://prompt-engineering-jobs.com/?s={q}", signup: ""}
+  - {name: AI Creative Jobs (Wellfound AI), tier: 2, kind: ai, login: google, search: "https://wellfound.com/role/r/{slug}", signup: "https://wellfound.com/join"}
+  # Remote-first boards (worldwide, India OK)
+  - {name: We Work Remotely, tier: 1, kind: remote, login: none, search: "https://weworkremotely.com/remote-jobs/search?term={q}", signup: ""}
+  - {name: RemoteOK, tier: 1, kind: remote, login: none, search: "https://remoteok.com/remote-{slug}-jobs", signup: ""}
+  - {name: Remotive, tier: 1, kind: remote, login: none, search: "https://remotive.com/remote-jobs?query={q}", signup: ""}
+  - {name: Himalayas, tier: 1, kind: remote, login: google, search: "https://himalayas.app/jobs?q={q}", signup: "https://himalayas.app/signup"}
+  - {name: Working Nomads, tier: 1, kind: remote, login: none, search: "https://www.workingnomads.com/jobs?tag={slug}", signup: ""}
+  - {name: Jobicy, tier: 1, kind: remote, login: none, search: "https://jobicy.com/?search_keywords={q}", signup: ""}
+  - {name: Remote.co, tier: 2, kind: remote, login: none, search: "https://remote.co/remote-jobs/search/?search_keywords={q}", signup: ""}
+  - {name: Remote Rocketship, tier: 1, kind: remote, login: none, search: "https://www.remoterocketship.com/?query={q}&locations=Worldwide", signup: ""}
+  - {name: JustRemote, tier: 2, kind: remote, login: none, search: "https://justremote.co/remote-design-jobs", signup: ""}
+  - {name: DailyRemote, tier: 2, kind: remote, login: none, search: "https://dailyremote.com/?search={q}", signup: ""}
+  - {name: Pangian, tier: 3, kind: remote, login: none, search: "https://pangian.com/job-travel-remote/?search={q}", signup: ""}
+  - {name: NoDesk, tier: 3, kind: remote, login: none, search: "https://nodesk.co/remote-jobs/design/", signup: ""}
+  - {name: Jobspresso, tier: 3, kind: remote, login: none, search: "https://jobspresso.co/?s={q}&post_type=job_listing", signup: ""}
+  - {name: Remote.io, tier: 3, kind: remote, login: none, search: "https://www.remote.io/remote-design-jobs", signup: ""}
+  - {name: 4 Day Week, tier: 3, kind: remote, login: none, search: "https://4dayweek.io/remote-jobs/design", signup: ""}
+  - {name: EU Remote Jobs, tier: 3, kind: remote, login: none, search: "https://euremotejobs.com/?s={q}", signup: ""}
+  - {name: Remote Woman, tier: 3, kind: remote, login: none, search: "https://remotewoman.com/?s={q}", signup: ""}
+  - {name: RemoteHub, tier: 3, kind: remote, login: none, search: "https://www.remotehub.com/jobs/search?query={q}", signup: ""}
+  - {name: Remote First Jobs, tier: 1, kind: remote, login: none, search: "https://remotefirstjobs.com/search?q={q}", signup: ""}
+  - {name: Arbeitnow, tier: 3, kind: remote, login: none, search: "https://www.arbeitnow.com/?search={q}&remote=true", signup: ""}
+  - {name: Welcome to the Jungle, tier: 1, kind: global, login: google, search: "https://www.welcometothejungle.com/en/jobs?query={q}&refinementList%5Bremote%5D%5B%5D=fulltime", signup: "https://app.welcometothejungle.com/"}
+  - {name: Torre, tier: 3, kind: remote, login: google, search: "https://torre.ai/search/jobs?q={q}", signup: "https://torre.ai/"}
+  - {name: Turing, tier: 3, kind: remote, login: google, search: "https://www.turing.com/jobs", signup: "https://developers.turing.com/signup"}
+  - {name: Toptal (design), tier: 3, kind: freelance, login: email, search: "https://www.toptal.com/designers", signup: "https://www.toptal.com/talent/apply"}
+  - {name: Contra, tier: 3, kind: freelance, login: google, search: "https://contra.com/jobs?q={q}", signup: "https://contra.com/sign-up"}
+  - {name: Braintrust, tier: 3, kind: freelance, login: google, search: "https://app.usebraintrust.com/jobs/?search={q}", signup: "https://app.usebraintrust.com/signup/"}
+  - {name: Crossover, tier: 3, kind: remote, login: email, search: "https://www.crossover.com/jobs?search={q}", signup: "https://www.crossover.com/"}
+  - {name: Deel Jobs, tier: 3, kind: remote, login: none, search: "https://jobs.deel.com/?q={q}", signup: ""}
+  - {name: Lemon.io, tier: 3, kind: freelance, login: email, search: "https://lemon.io/for-developers/", signup: ""}
+  # Global / US & EU (remote roles only pass the location rule)
+  - {name: Indeed Remote (global), tier: 1, kind: global, login: google, search: "https://www.indeed.com/jobs?q={q}&l=Remote&fromage=7", signup: "https://secure.indeed.com/auth"}
+  - {name: Indeed UK Remote, tier: 2, kind: global, login: google, search: "https://uk.indeed.com/jobs?q={q}&l=Remote&fromage=7", signup: "https://secure.indeed.com/auth"}
+  - {name: Indeed UAE Remote, tier: 2, kind: global, login: google, search: "https://ae.indeed.com/jobs?q={q}&l=Remote&fromage=7", signup: "https://secure.indeed.com/auth"}
+  - {name: SkipTheDrive, tier: 2, kind: remote, login: none, search: "https://www.skipthedrive.com/?s={q}", signup: ""}
+  - {name: Real Work From Anywhere, tier: 2, kind: remote, login: none, search: "https://www.realworkfromanywhere.com/remote-ai-jobs", signup: ""}
+  - {name: Arc.dev, tier: 2, kind: remote, login: none, search: "https://arc.dev/remote-jobs?search={q}", signup: ""}
+  - {name: Glassdoor (global), tier: 2, kind: global, login: google, search: "https://www.glassdoor.com/Job/jobs.htm?sc.keyword={q}&locKeyword=Remote", signup: "https://www.glassdoor.com/"}
+  - {name: Built In, tier: 1, kind: global, login: none, search: "https://builtin.com/jobs/remote?search={q}", signup: ""}
+  - {name: ZipRecruiter, tier: 2, kind: global, login: google, search: "https://www.ziprecruiter.com/jobs-search?search={q}&location=Remote", signup: "https://www.ziprecruiter.com/"}
+  - {name: SimplyHired, tier: 2, kind: global, login: none, search: "https://www.simplyhired.com/search?q={q}&l=remote", signup: ""}
+  - {name: Dice, tier: 3, kind: global, login: email, search: "https://www.dice.com/jobs?q={q}&filters.isRemote=true", signup: "https://www.dice.com/dashboard/login"}
+  - {name: Otta (WTTJ), tier: 2, kind: global, login: google, search: "https://app.otta.com/jobs/search?q={q}", signup: "https://app.otta.com/"}
+  - {name: Landing.jobs, tier: 3, kind: global, login: google, search: "https://landing.jobs/jobs?q={q}&remote=true", signup: "https://landing.jobs/"}
+  - {name: Underdog.io, tier: 3, kind: global, login: email, search: "https://underdog.io/", signup: "https://underdog.io/apply"}
+  - {name: Wellfound Remote, tier: 1, kind: remote, login: google, search: "https://wellfound.com/role/r/{slug}", signup: "https://wellfound.com/join"}
+  - {name: Hacker News Jobs, tier: 2, kind: startup, login: none, search: "https://news.ycombinator.com/jobs", signup: ""}
+  - {name: Jobgether, tier: 1, kind: remote, login: google, search: "https://jobgether.com/search-offers?keywords={q}", signup: "https://jobgether.com/"}
+  - {name: Talentify Remote, tier: 3, kind: remote, login: none, search: "https://www.talentify.io/search?q={q}&remote=true", signup: ""}
+  # Aggregators (point to the company's own form)
+  - {name: Jooble India, tier: 2, kind: aggregator, login: none, search: "https://in.jooble.org/SearchResult?ukw={q}&rgns=Delhi", signup: ""}
+  - {name: Careerjet India, tier: 2, kind: aggregator, login: none, search: "https://www.careerjet.co.in/search/jobs?s={q}&l=Delhi", signup: ""}
+  - {name: Talent.com India, tier: 2, kind: aggregator, login: none, search: "https://in.talent.com/jobs?k={q}&l=Delhi", signup: ""}
+  - {name: Adzuna India, tier: 2, kind: aggregator, login: none, search: "https://www.adzuna.in/search?q={q}&w=Delhi", signup: ""}
+  - {name: Jobrapido India, tier: 3, kind: aggregator, login: none, search: "https://in.jobrapido.com/?w={q}&l=Delhi", signup: ""}
+  - {name: Google Jobs (via Jooble remote), tier: 3, kind: aggregator, login: none, search: "https://jooble.org/SearchResult?ukw={q}&rgns=Remote", signup: ""}
+  - {name: Jora India, tier: 3, kind: aggregator, login: none, search: "https://in.jora.com/j?q={q}&l=Delhi", signup: ""}
+  - {name: Careerjet Remote, tier: 3, kind: aggregator, login: none, search: "https://www.careerjet.co.in/search/jobs?s={q}&l=Work+from+home", signup: ""}
+  - {name: Workable Jobs, tier: 1, kind: aggregator, login: none, search: "https://jobs.workable.com/search?query={q}&location=India", signup: ""}
+  # Gulf (UAE / Saudi, for remote or relocation roles)
+  - {name: Naukrigulf, tier: 2, kind: gulf, login: google, search: "https://www.naukrigulf.com/{slug}-jobs", signup: "https://www.naukrigulf.com/register"}
+  - {name: Bayt, tier: 2, kind: gulf, login: google, search: "https://www.bayt.com/en/international/jobs/{slug}-jobs/", signup: "https://www.bayt.com/en/register-j/"}
+  - {name: GulfTalent, tier: 3, kind: gulf, login: email, search: "https://www.gulftalent.com/jobs/search?keyword={q}", signup: "https://www.gulftalent.com/register"}
+  - {name: Foundit Gulf, tier: 3, kind: gulf, login: google, search: "https://www.founditgulf.com/srp/results?query={q}", signup: "https://www.founditgulf.com/"}
+  # Government AI and digital missions (Delhi NCR)
+  - {name: Digital India Corporation, tier: 1, kind: gov, login: none, search: "https://dic.gov.in/careers/", signup: "https://ora.digitalindiacorporation.in/"}
+  - {name: MyGov Careers, tier: 3, kind: gov, login: none, search: "https://www.mygov.in/work-at-mygov/", signup: ""}
+  - {name: NeGD Careers, tier: 3, kind: gov, login: none, search: "https://negd.gov.in/careers/", signup: ""}
+  - {name: Startup India Jobs, tier: 3, kind: gov, login: email, search: "https://www.startupindia.gov.in/content/sih/en/search.html?query={q}&type=job", signup: "https://www.startupindia.gov.in/"}
+  # Remote-first companies that hire across countries, India included (found 7 Dec via remote-hiring guides)
+  - {name: GitLab, tier: 2, kind: remote, login: none, search: "https://job-boards.greenhouse.io/gitlab", signup: ""}
+  - {name: Automattic, tier: 2, kind: remote, login: none, search: "https://automattic.com/work-with-us/", signup: ""}
+  - {name: Zapier, tier: 2, kind: remote, login: none, search: "https://zapier.com/jobs", signup: ""}
+  - {name: Canonical, tier: 3, kind: remote, login: none, search: "https://canonical.com/careers/all", signup: ""}
+  - {name: Doist, tier: 3, kind: remote, login: none, search: "https://doist.com/careers", signup: ""}
+  - {name: Toggl, tier: 3, kind: remote, login: none, search: "https://toggl.com/jobs/", signup: ""}
+  - {name: Remote.com, tier: 3, kind: remote, login: none, search: "https://remote.com/careers", signup: ""}
+  - {name: Deel, tier: 2, kind: remote, login: none, search: "https://jobs.ashbyhq.com/Deel", signup: ""}
+  - {name: Hotjar, tier: 3, kind: remote, login: none, search: "https://careers.hotjar.com/", signup: ""}

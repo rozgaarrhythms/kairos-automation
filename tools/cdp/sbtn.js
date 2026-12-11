@@ -1,0 +1,1 @@
+((pat)=>{const roots=[];const w=(r,d)=>{roots.push(r);for(const el of r.querySelectorAll('*'))if(el.shadowRoot&&d<6)w(el.shadowRoot,d+1)};w(document,0);for(const r of roots)for(const b of r.querySelectorAll('button')){if(new RegExp(pat).test((b.innerText||b.getAttribute('aria-label')||'').trim())&&b.getBoundingClientRect().width>0)return b}return null})
